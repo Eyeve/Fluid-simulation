@@ -1,18 +1,41 @@
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b121b">
+    <title>ASCII Fluid Simulation</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <main class="lab">
+        <header class="lab-header">
+            <h1>ASCII <span>Fluid Simulation</span></h1>
+        </header>
 
-        <title>ASCII Fluid Simulation</title>
+        <section class="terminal" aria-labelledby="world-title">
+            <div class="terminal-bar">
+                <h2 id="world-title">Simulation</h2>
+                <span id="connection" data-state="waiting" role="status">Reconnecting…</span>
+            </div>
+            <div class="world">
+                <p id="placeholder">Waiting for first frame from server…</p>
+                <canvas id="canvas" aria-label="ASCII-map with liquid and players cursors" hidden></canvas>
+            </div>
+            <div class="terminal-bar stats" aria-label="World condition">
+                <span>Size <strong id="dimensions">—</strong></span>
+                <span>Particles <strong id="particles">—</strong></span>
+                <span>Online <strong id="players">—</strong></span>
+            </div>
+        </section>
 
-        <link rel="stylesheet" href="/style.css">
-    </head>
-
-    <body>
-        <main id="simulation">
-            <canvas id="canvas"></canvas>
-        </main>
-
-        <script src="app.js"></script>
-    </body>
+        <footer class="legend" aria-label="Legend">
+            <span><b class="wall">#</b> Wall</span>
+            <span><b class="water">.:oO@</b> Water</span>
+            <span><b class="you">+</b> You</span>
+            <span><b class="others">+</b> Other players</span>
+        </footer>
+    </main>
+</body>
 </html>
