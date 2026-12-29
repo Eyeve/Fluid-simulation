@@ -12,7 +12,11 @@ target_include_directories(simulation_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/s
 target_compile_options(simulation_core PRIVATE -Wall -Wextra -Wpedantic)
 
 find_package(Threads REQUIRED)
-add_executable(fluid_simulation src/main.cpp src/web/web_app.cpp)
+add_executable(fluid_simulation
+        src/main.cpp
+        src/web/web_app.cpp
+        src/web/http.cpp
+)
 target_include_directories(fluid_simulation PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/web")
 target_link_libraries(fluid_simulation PRIVATE simulation_core Threads::Threads)
 target_compile_options(fluid_simulation PRIVATE -Wall -Wextra -Wpedantic)
