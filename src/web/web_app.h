@@ -4,6 +4,6 @@
 
 class WebApp
 {
-  public:
+public:
 	WebApp(Simulation& simulation);
 };
